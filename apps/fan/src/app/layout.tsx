@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo_Black, Inter, Space_Mono } from "next/font/google";
-import { AppShell, ThemeProvider, VendorToggle } from "@stadiyums/ui";
-import { FanProvider } from "../providers/FanProvider";
+import { FanShell } from "./fan-shell";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({
@@ -36,12 +35,7 @@ export default function RootLayout({
       <body
         className={`${archivoBlack.variable} ${inter.variable} ${spaceMono.variable} min-h-full bg-cream font-body text-ink antialiased`}
       >
-        <ThemeProvider>
-          <FanProvider>
-            <AppShell width="mobile">{children}</AppShell>
-          </FanProvider>
-          <VendorToggle />
-        </ThemeProvider>
+        <FanShell>{children}</FanShell>
       </body>
     </html>
   );

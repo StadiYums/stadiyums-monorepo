@@ -17,3 +17,5 @@ export * from "./lib/order-timestamps";
 export * from "./repositories/order-repository";
 export * from "./repositories/demo-meta-repository";
 export * from "./services/order-service";
+export { expressService } from "./services/express-service";
+export { normalizeItems, seatKey, type ExpressStatus } from "./lib/express/policy";
