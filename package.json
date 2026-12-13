@@ -8,7 +8,7 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "test": "node --experimental-strip-types --test packages/db/src/lib/**/*.test.ts",
+    "test": "node --experimental-strip-types --test \"packages/db/src/lib/**/*.test.ts\"",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "db:generate": "pnpm --filter @stadiyums/db db:generate",
@@ -19,7 +19,8 @@
     "dev:fan": "pnpm --filter @stadiyums/fan dev",
     "dev:runner": "pnpm --filter @stadiyums/runner dev",
     "dev:system-admin": "pnpm --filter @stadiyums/system-admin dev",
-    "dev:vendor": "pnpm --filter @stadiyums/vendor dev"
+    "dev:vendor": "pnpm --filter @stadiyums/vendor dev",
+    "test:express": "playwright test -c playwright.express.config.ts"
   },
   "dependencies": {
     "@stadiyums/types": "workspace:*",

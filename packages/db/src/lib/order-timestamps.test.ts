@@ -4,7 +4,7 @@ import {
   applyMilestone,
   computeDurations,
   type OrderTiming,
-} from "./order-timestamps.js";
+} from "./order-timestamps.ts";
 
 describe("applyMilestone", () => {
   it("sets a missing milestone", () => {
