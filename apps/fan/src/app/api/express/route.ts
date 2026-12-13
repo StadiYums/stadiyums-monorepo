@@ -21,7 +21,7 @@ const reply = (value:unknown,status=200) => Response.json(value,{status,headers:
 const error = (code:string,status:number) => reply({error:code},status);
 
 export async function POST(request:Request) {
-  if (process.env.EXPRESS_ORDERING_ENABLED !== "true") return error("unavailable",503);
+  if (process.env.EXPRESS_DEPLOYMENT !== "true") return error("unavailable",404);
   if (!request.headers.get("content-type")?.startsWith("application/json")) return error("invalid",415);
   const origin=request.headers.get("origin");
   const expectedOrigin=process.env.EXPRESS_SITE_ORIGIN;
@@ -45,10 +45,12 @@ export async function POST(request:Request) {
   const p=actions.safeParse(input);
   if (!p.success) return error("invalid",400);
   const a=p.data;
+  const accepting=process.env.EXPRESS_ORDERING_ENABLED === "true";
+  if(!accepting && (a.action==="place" || (a.action==="intake" && a.accepting))) return error("paused",503);
   try {
     if(a.action==="menu") {
       const data=await expressService.menu(a.offer);
-      return data?reply(data):error("unavailable",404);
+      return data?reply({...data,accepting:accepting && data.accepting}):error("unavailable",404);
     }
     if(a.action==="track") {
       const data=await expressService.track(a.id,a.token);
@@ -58,7 +60,8 @@ export async function POST(request:Request) {
       const seat=seatKey(a.seat), items=normalizeItems(a.items);
       if(!seat || !items) return error(!seat?"seat":"menu",400);
       const result=await expressService.place({...a,seat,items});
-      return result==="accepted"?reply({id:a.id}):error(typeof result==="string"?result:"unavailable",409);
+      if(typeof result!=="string")return error("retry",503);
+      return result==="accepted"?reply({id:a.id}):error(result,409);
     }
     const s=staffHeaders(request);
     if(!s.success) return error("unauthorized",401);
